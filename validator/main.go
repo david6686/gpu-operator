@@ -505,12 +505,12 @@ func isValidComponent() bool {
 		fallthrough
 	case "cc-manager":
 		fallthrough
-	case "nvidia-fs":
-		return false
 	case "custom-mig-validator":
 		fallthrough
 	case "custom-gpu-validator":
 		fallthrough
+	case "nvidia-fs":
+		return true
 	default:
 		return false
 	}
@@ -1284,17 +1284,17 @@ func (p *Plugin) runWorkload() error {
 func (cv *CustomValidator) runWorkload(gpu_type string) error {
 	ctx := cv.ctx
 	// customvalidator default
-	customValidatorImagePath := customGpuValidatorPodPath
+	// customValidatorImagePath := customGpuValidatorPodPath
 	customValidatorPodPath := customGpuValidatorPodPath
 	customValidatorLabelValue := customGpuValidatorLabelValue
 
 	if gpu_type == "mig_gpu" {
-		customValidatorImagePath = customMigValidatorImage
+		// customValidatorImagePath = customMigValidatorImage
 		customValidatorPodPath = customMigValidatorPodPath
 		customValidatorLabelValue = customMigValidatorLabelValue
 	}
 	if gpu_type == "generic_gpu" {
-		customValidatorImagePath = customGpuValidatorImage
+		// customValidatorImagePath = customGpuValidatorImage
 		customValidatorPodPath = customGpuValidatorPodPath
 		customValidatorLabelValue = customGpuValidatorLabelValue
 	}
@@ -1305,7 +1305,8 @@ func (cv *CustomValidator) runWorkload(gpu_type string) error {
 	}
 
 	pod.ObjectMeta.Namespace = namespaceFlag
-	image := os.Getenv(customValidatorImagePath)
+	// image := os.Getenv(customValidatorImagePath)
+	image := os.Getenv(validatorImageEnvName)
 	pod.Spec.Containers[0].Image = image
 	pod.Spec.InitContainers[0].Image = image
 
